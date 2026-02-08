@@ -1,0 +1,29 @@
+rules:
+  dag:
+    required: true
+    type: "Str"
+    min_underline: 5  # Adicionado conforme REQ001 do seu README
+    max_caracter_per_underline: 5
+    max_size: 30
+
+  tags:
+    required: true
+    type: "List[Str]"
+    min_itens: 5
+    max_itens: 10
+    allowed_values: ["vendas", "marketing", "ti", "rh", "financeiro"] # Para o REQ002
+
+  text_md:
+    required: true
+    type: "Str"
+    min_length: 10
+
+  schedule:
+    required: false
+    type: "Str"
+    format: "cron" # Alterei para cron, que é o padrão de DAGs
+
+  owner:
+    required: false
+    type: "Str"
+    max_caracter: 100

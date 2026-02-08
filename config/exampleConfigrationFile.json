@@ -1,0 +1,31 @@
+{
+    "rules": {
+        "dag": {
+            "required": "True", 
+            "type": "Str", 
+            "max_underline": 5, 
+            "max_caracter_per_underline": 5, 
+            "max_size": 30
+        },
+
+        "tags": {
+            "required": "True", 
+            "type": "List[Str]",
+            "min_itens": "5",
+            "max_itens": "10"
+
+        },
+
+        "schedule": {
+            "required": "False", 
+            "type": "Str", 
+            "format": "yyyy-mm-dd"
+        },
+
+        "owner": {
+            "required": "False", 
+            "type": "Str",
+            "max_caracter": 100
+        }
+    }
+}

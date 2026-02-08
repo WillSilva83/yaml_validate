@@ -1,0 +1,45 @@
+# Atende REQ001 e REQ002 da DAG (5+ underscores e segmentos <= 5 chars)
+dag:
+  # Atende REQ001 das Tags (Mínimo 5 itens)
+  name: dag_name_name_name_name_name
+  tag: "VENDAS,CLOUD,DADOS,MARKETING,FINANCEIRO"
+
+  # Tag opcional (dentro do limite de 100 caracteres)
+  owner: "Squad de BI"
+
+  # Tag obrigatória conforme README
+  doc_md: "Este pipeline processa os dados de faturamento mensal."
+
+  # Tag obrigatória conforme README
+  schedule: "0 5 * * *"
+  depends_on_past: false 
+  type_service: emr_serveless 
+
+
+  create_cluster_emr: 
+    name: create_cluster_emr 
+    is_spot: False 
+    auto_scaling: True
+    wait_for_completion: True
+    instance_type_master: r5.xlarge 
+    instance_type_code: r5.xlarge
+    sizeingb: 120 
+
+
+  tasks: 
+    task1: 
+      name: name_task 
+      script_name: script.py 
+      param_json_folder: folder/folder2 
+      atrelated_great:
+        vld_task: 
+          name: vld_task 
+          script_name: script.py 
+          params_json_folders: folder/new_great 
+      dataset_target: ATN-RAW.TB_TABLE
+  terminate_cluster_emr: 
+    name: terminate_cluster_emr 
+
+
+
+
